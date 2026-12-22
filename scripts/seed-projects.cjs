@@ -11,7 +11,7 @@ function errorDiagnostic(error) {
   const diagnostic = { name: error instanceof SeedError ? 'SeedError' : names.has(error?.name) ? error.name : 'Error' };
   const code = error?.code || error?.cause?.code || error?.original?.code;
   if (typeof code === 'string' && /^(?:[0-9]{2}|F0|HV|P0|XX)[0-9A-Z]{3}$/.test(code)) diagnostic.postgresCode = code;
-  const fields = new Set(['id', 'documentId', 'locale', 'slug', 'title', 'name', 'shortDescription', 'description', 'businessProblem', 'solution', 'myRole', 'projectYear', 'status', 'featured', 'displayOrder', 'projectType', 'demoUrl', 'repositoryUrl', 'clientName', 'technologies', 'features', 'responsibilities', 'coverImage', 'gallery', 'seo', 'metaTitle', 'metaDescription', 'ogImage']);
+  const fields = new Set(['id', 'documentId', 'locale', 'slug', 'title', 'name', 'shortDescription', 'description', 'businessProblem', 'solution', 'myRole', 'projectYear', 'projectStatus', 'featured', 'displayOrder', 'projectType', 'demoUrl', 'repositoryUrl', 'clientName', 'technologies', 'features', 'responsibilities', 'coverImage', 'gallery', 'seo', 'metaTitle', 'metaDescription', 'ogImage']);
   const rules = new Map([['This attribute must be unique', 'unique'], ['slug must be defined.', 'required']]);
   const errors = Array.isArray(error?.details?.errors) ? error.details.errors.slice(0, 20) : [];
   diagnostic.validation = errors.flatMap(item => {

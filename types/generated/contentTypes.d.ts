@@ -1032,6 +1032,14 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    projectStatus: Schema.Attribute.Enumeration<
+      ['Completed', 'In Progress', 'Archived']
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     projectType: Schema.Attribute.Enumeration<
       ['Enterprise', 'Government', 'Business', 'Personal', 'Other']
     > &
@@ -1093,14 +1101,6 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
-        };
-      }>;
-    status: Schema.Attribute.Enumeration<
-      ['Completed', 'In Progress', 'Archived']
-    > &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
         };
       }>;
     technologies: Schema.Attribute.Relation<
